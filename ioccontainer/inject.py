@@ -91,11 +91,8 @@ def _get_parameter_class(parameter: inspect.Parameter,
 
 
 def _default_parameter_provided(parameter: inspect.Parameter) -> bool:
-    if parameter.default is inspect.Parameter.empty:
-        return False
-    if parameter.default is None:
-        return False
-    return True
+    """TODO: Implement this function"""
+    return parameter.default is not inspect.Parameter.empty
 
 
 def _argument_provided(position: int, parameter: inspect.Parameter,
