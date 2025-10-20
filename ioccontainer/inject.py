@@ -18,10 +18,6 @@ def inject_decorator(container: 'Container'):
                 new_args = list(args)
                 parameters = [parameter[1] for parameter in
                               inspect.signature(f).parameters.items()]
-                for i, parameter in enumerate(parameters):
-                    new_args, kwargs = self.process_parameter(
-                        i, parameter, new_args, kwargs
-                    )
 
                 return f(*new_args, **kwargs)
 
