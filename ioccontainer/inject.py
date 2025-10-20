@@ -15,14 +15,13 @@ def inject_decorator(container: 'Container'):
 
         def __call__(self, f: typing.Callable) -> typing.Callable:
             def wrapped_f(*args: typing.Tuple, **kwargs: typing.Dict):
+                """TODO: Implement this function"""
+                sig = inspect.signature(f)
                 new_args = list(args)
-                parameters = [parameter[1] for parameter in
-                              inspect.signature(f).parameters.items()]
-                for i, parameter in enumerate(parameters):
-                    new_args, kwargs = self.process_parameter(
-                        i, parameter, new_args, kwargs
-                    )
-
+    
+                for position, parameter in enumerate(sig.parameters.values()):
+                    new_args, kwargs = self.process_parameter(position, parameter, new_args, kwargs)
+    
                 return f(*new_args, **kwargs)
 
             wrapped_f.__name__ = f.__name__
