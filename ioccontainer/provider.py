@@ -8,8 +8,7 @@ if typing.TYPE_CHECKING:
 
 class Provider:
     def __init__(self, closure: typing.Callable, scope: int):
-        if scope not in scopes.SCOPES:
-            raise exceptions.ScopeError('Invalid scope', scope)
+        """TODO: Implement this function"""
         self.closure = closure
         self.scope = scope
 
