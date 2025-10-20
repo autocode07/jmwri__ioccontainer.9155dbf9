@@ -52,7 +52,3 @@ class Container:
 def _get_service_name(cls: typing.Type) -> str:
     if isinstance(cls, str):
         return cls
-    try:
-        return '.'.join([cls.__module__, cls.__name__])
-    except AttributeError:
-        raise exceptions.ProviderError('Invalid service name', cls)
