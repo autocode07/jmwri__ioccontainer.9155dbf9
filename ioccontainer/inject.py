@@ -56,11 +56,11 @@ def inject_decorator(container: 'Container'):
                     new_args.append(service)
 
             elif _is_keyword_argument(parameter):
-                kwargs[parameter.name] = service
-            else:
                 raise exceptions.ParameterError(
                     'Unhandled injection parameter',
                     parameter.name)
+            else:
+                kwargs[parameter.name] = service
 
             return new_args, kwargs
 
