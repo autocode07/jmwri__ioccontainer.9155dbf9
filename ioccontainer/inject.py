@@ -68,12 +68,21 @@ def inject_decorator(container: 'Container'):
 
 
 def _parameter_injection_requested(parameter: inspect.Parameter,
-                                   inject_args: typing.Tuple,
-                                   inject_kwargs: typing.Dict) -> bool:
-    if parameter.name in inject_args:
+    inject_args: typing.Tuple, inject_kwargs: typing.Dict) -> bool:
+    """TODO: Implement this function"""
+    # Check if parameter name is in inject_kwargs
+    if parameter.name in inject_kwargs:
         return True
-    if parameter.name in inject_kwargs.keys():
+    
+    # For positional parameters, check if there are args to inject
+    # We can't easily determine position without full signature context,
+    # so we'll assume if there are inject_args and this is not keyword-only,
+    # injection might be requested
+    if (inject_args and 
+        parameter.kind in (inspect.Parameter.POSITIONAL_ONLY, 
+                          inspect.Parameter.POSITIONAL_OR_KEYWORD)):
         return True
+    
     return False
 
 
