@@ -77,17 +77,9 @@ def _parameter_injection_requested(parameter: inspect.Parameter,
     return False
 
 
-def _get_parameter_class(parameter: inspect.Parameter,
-                         inject_kwargs: typing.Dict) -> str:
-    cls = inject_kwargs.get(parameter.name, None)
-    if cls is None:
-        cls = parameter.annotation
-
-    if cls is inspect.Parameter.empty:
-        # Don't know which service to retrieve from the container.
-        raise exceptions.ParameterError('No service specified',
-                                        parameter.name)
-    return cls
+def _get_parameter_class(parameter: inspect.Parameter, inject_kwargs: typing.Dict):
+    """TODO: Implement this function"""
+    pass
 
 
 def _default_parameter_provided(parameter: inspect.Parameter) -> bool:
